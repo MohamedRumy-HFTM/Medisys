@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="ch.medisys.controller.TreatmentManagementController"
+            prefWidth="1100" prefHeight="650">
+    
+    <!-- Toolbar -->
+    <top>
+        <VBox spacing="10">
+            <ToolBar>
+                <Label text="Behandlungsverwaltung" styleClass="module-title">
+                    <font>
+                        <Font size="18.0" name="System Bold"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Neue Behandlung" onAction="#handleNewTreatment" styleClass="primary-button"/>
+                <Button text="Details" fx:id="detailsButton" onAction="#handleShowDetails" disable="true"/>
+                <Separator orientation="VERTICAL"/>
+                <Button text="Rechnung erstellen" fx:id="billButton" onAction="#handleCreateBill" disable="true"/>
+            </ToolBar>
+            
+            <!-- Filter-Bereich -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets left="10" right="10" top="5" bottom="5"/>
+                </padding>
+                <Label text="Filter:"/>
+                <DatePicker fx:id="vonDatePicker" promptText="Von"/>
+                <DatePicker fx:id="bisDatePicker" promptText="Bis"/>
+                <ComboBox fx:id="patientFilter" prefWidth="200" promptText="Patient..."/>
+                <ComboBox fx:id="mitarbeiterFilter" prefWidth="200" promptText="Behandler..."/>
+                <Button text="Filtern" onAction="#handleFilter"/>
+                <Button text="Zurücksetzen" onAction="#handleResetFilter"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Hauptbereich mit Tabelle -->
+    <center>
+        <TableView fx:id="behandlungTable">
+            <columns>
+                <TableColumn fx:id="behandlungIdColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="datumColumn" text="Datum" prefWidth="100"/>
+                <TableColumn fx:id="patientColumn" text="Patient" prefWidth="200"/>
+                <TableColumn fx:id="mitarbeiterColumn" text="Behandler" prefWidth="200"/>
+                <TableColumn fx:id="diagnoseColumn" text="Diagnose" prefWidth="250"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="betragColumn" text="Betrag" prefWidth="100"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </center>
+    
+    <!-- Statusleiste -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="status-bar">
+            <padding>
+                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Bereit"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="behandlungCountLabel" text="0 Behandlungen"/>
+            <Label fx:id="gesamtbetragLabel" text="Gesamt: CHF 0.00"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

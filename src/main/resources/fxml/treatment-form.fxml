@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="ch.medisys.controller.TreatmentFormController"
+            prefWidth="900" prefHeight="700">
+    
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            
+            <Label text="Behandlungsdokumentation" styleClass="form-title">
+                <font>
+                    <Font size="18.0" />
+                </font>
+            </Label>
+            
+            <!-- Basis-Informationen -->
+            <GridPane hgap="10" vgap="10">
+                <Label text="Termin:*" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="terminCombo" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                
+                <Label text="Behandelnder Arzt:*" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="mitarbeiterCombo" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                
+                <Label text="Behandlungsdatum:*" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <DatePicker fx:id="behandlungsdatumPicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </VBox>
+    </top>
+    
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Dokumentation">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="15">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        </padding>
+                        
+                        <!-- Anamnese -->
+                        <VBox spacing="5">
+                            <Label text="Anamnese (Krankengeschichte):" styleClass="field-label"/>
+                            <TextArea fx:id="anamneseArea" prefRowCount="4" wrapText="true" 
+                                      promptText="Beschwerden, Symptome, Vorgeschichte..."/>
+                        </VBox>
+                        
+                        <!-- Diagnose -->
+                        <VBox spacing="5">
+                            <Label text="Diagnose:" styleClass="field-label"/>
+                            <TextArea fx:id="diagnoseArea" prefRowCount="3" wrapText="true"
+                                      promptText="Diagnose, ICD-Code..."/>
+                        </VBox>
+                        
+                        <!-- Therapie -->
+                        <VBox spacing="5">
+                            <Label text="Therapie:" styleClass="field-label"/>
+                            <TextArea fx:id="therapieArea" prefRowCount="4" wrapText="true"
+                                      promptText="Durchgeführte Behandlung, Maßnahmen..."/>
+                        </VBox>
+                        
+                        <!-- Notizen -->
+                        <VBox spacing="5">
+                            <Label text="Weitere Notizen:" styleClass="field-label"/>
+                            <TextArea fx:id="notizenArea" prefRowCount="3" wrapText="true"
+                                      promptText="Zusätzliche Bemerkungen..."/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+            
+            <Tab text="Leistungen">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                    </padding>
+                    
+                    <HBox spacing="10">
+                        <ComboBox fx:id="leistungCombo" prefWidth="300" promptText="Leistung auswählen..."/>
+                        <TextField fx:id="anzahlField" prefWidth="60" promptText="Anzahl" text="1"/>
+                        <Button text="Hinzufügen" onAction="#handleAddLeistung"/>
+                    </HBox>
+                    
+                    <TableView fx:id="leistungenTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="leistungBezeichnungColumn" text="Leistung" prefWidth="300"/>
+                            <TableColumn fx:id="tarifzifferColumn" text="Tarifziffer" prefWidth="100"/>
+                            <TableColumn fx:id="anzahlColumn" text="Anzahl" prefWidth="60"/>
+                            <TableColumn fx:id="einzelpreisColumn" text="Einzelpreis" prefWidth="100"/>
+                            <TableColumn fx:id="gesamtpreisColumn" text="Gesamt" prefWidth="100"/>
+                            <TableColumn fx:id="aktionColumn" text="Aktion" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                    
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Label text="Gesamtbetrag:" styleClass="total-label"/>
+                        <Label fx:id="gesamtbetragLabel" text="CHF 0.00" styleClass="total-amount"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+            
+            <Tab text="Medikamente">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                    </padding>
+                    
+                    <HBox spacing="10">
+                        <ComboBox fx:id="medikamentCombo" prefWidth="250" promptText="Medikament..."/>
+                        <TextField fx:id="dosierungField" prefWidth="150" promptText="Dosierung"/>
+                        <TextField fx:id="dauerField" prefWidth="100" promptText="Dauer"/>
+                        <Button text="Verschreiben" onAction="#handleAddMedikament"/>
+                    </HBox>
+                    
+                    <TableView fx:id="medikamenteTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="medikamentNameColumn" text="Medikament" prefWidth="200"/>
+                            <TableColumn fx:id="wirkstoffColumn" text="Wirkstoff" prefWidth="150"/>
+                            <TableColumn fx:id="dosierungColumn" text="Dosierung" prefWidth="150"/>
+                            <TableColumn fx:id="dauerColumn" text="Dauer" prefWidth="100"/>
+                            <TableColumn fx:id="medAktionColumn" text="Aktion" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                    
+                    <TextArea fx:id="medikamentHinweiseArea" prefRowCount="2" 
+                              promptText="Einnahmehinweise für den Patienten..."/>
+                </VBox>
+            </Tab>
+            
+            <Tab text="Dokumente">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                    </padding>
+                    
+                    <HBox spacing="10">
+                        <Button text="Dokument hinzufügen" onAction="#handleAddDocument"/>
+                        <Button text="Arbeitsunfähigkeit" onAction="#handleCreateAU"/>
+                        <Button text="Rezept drucken" onAction="#handlePrintPrescription"/>
+                    </HBox>
+                    
+                    <ListView fx:id="documentsList" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+            </padding>
+            <Button text="Abbrechen" onAction="#handleCancel"/>
+            <Button text="Speichern" onAction="#handleSave" styleClass="primary-button"/>
+            <Button text="Speichern und Abrechnen" onAction="#handleSaveAndBill" styleClass="primary-button"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

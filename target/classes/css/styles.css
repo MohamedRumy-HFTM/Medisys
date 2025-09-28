@@ -1,0 +1,252 @@
+/* Medizinisches/Klassisches Design */
+.root {
+    -fx-background-color: #f5f5f5;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.login-container {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+}
+
+.app-title {
+    -fx-text-fill: #2c5aa0;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #666666;
+    -fx-font-size: 14px;
+}
+
+.primary-button {
+    -fx-background-color: #2c5aa0;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1e3d6f;
+}
+
+.text-field, .password-field {
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 3px;
+}
+
+/* Dashboard Styles */
+.dashboard-title {
+    -fx-text-fill: #2c5aa0;
+    -fx-font-weight: bold;
+}
+
+.dashboard-subtitle {
+    -fx-text-fill: #666666;
+    -fx-font-size: 16px;
+}
+
+.dashboard-button {
+    -fx-background-color: #f0f0f0;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-font-size: 14px;
+}
+
+.dashboard-button:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+/* Status Bar */
+.status-bar {
+    -fx-background-color: #f0f0f0;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Tab Pane */
+.tab-pane {
+    -fx-background-color: white;
+}
+
+.tab {
+    -fx-background-color: #f0f0f0;
+}
+
+.tab:selected {
+    -fx-background-color: white;
+}
+
+/* Patienten-Styles */
+.form-title {
+    -fx-text-fill: #2c5aa0;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #1e3d6f;
+    -fx-font-weight: bold;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #666666;
+}
+
+.patient-name {
+    -fx-text-fill: #2c5aa0;
+    -fx-font-weight: bold;
+}
+
+.patient-id {
+    -fx-text-fill: #999999;
+    -fx-font-size: 12px;
+}
+
+.hint-label {
+    -fx-text-fill: #999999;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+}
+
+/* Tabellen-Styles */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e3f2fd;
+    -fx-text-fill: black;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #f5f5f5;
+}
+
+/* Tab-Styles */
+.tab-pane .tab-header-area {
+    -fx-background-color: #f0f0f0;
+}
+
+.tab {
+    -fx-background-color: #e0e0e0;
+    -fx-padding: 5 15 5 15;
+}
+
+.tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc #cccccc white #cccccc;
+}
+
+/* Formular-Styles */
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #2c5aa0;
+    -fx-border-width: 2px;
+}
+
+.radio-button {
+    -fx-padding: 5px;
+}
+
+/* Validierungsfehler */
+.text-field:error, .combo-box:error, .date-picker:error {
+    -fx-border-color: red;
+    -fx-border-width: 2px;
+}
+
+/* Kalender-Styles */
+.calendar-grid {
+    -fx-background-color: #f5f5f5;
+}
+
+.calendar-month-label {
+    -fx-text-fill: #2c5aa0;
+    -fx-font-weight: bold;
+    -fx-padding: 0 20 0 20;
+}
+
+.calendar-day-box {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-background-color: white;
+    -fx-min-height: 80;
+}
+
+.calendar-day-box:hover {
+    -fx-background-color: #f8f8f8;
+    -fx-cursor: hand;
+}
+
+.calendar-today {
+    -fx-background-color: #e3f2fd;
+}
+
+.calendar-other-month {
+    -fx-background-color: #fafafa;
+}
+
+/* Termin-Styles */
+.appointment-card {
+    -fx-background-radius: 3;
+    -fx-padding: 2 5;
+    -fx-text-fill: white;
+}
+
+.appointment-card-green {
+    -fx-background-color: #4CAF50;
+}
+
+.appointment-card-blue {
+    -fx-background-color: #2196F3;
+}
+
+.appointment-card-red {
+    -fx-background-color: #F44336;
+}
+
+.appointment-card-orange {
+    -fx-background-color: #FF9800;
+}
+
+.appointment-card-purple {
+    -fx-background-color: #9C27B0;
+}
+
+/* Zeit-Slots */
+.time-slot-available {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-padding: 5 10;
+    -fx-background-radius: 3;
+}
+
+.time-slot-available:hover {
+    -fx-background-color: #45a049;
+    -fx-cursor: hand;
+}
+
+.time-slot-occupied {
+    -fx-background-color: #f44336;
+    -fx-text-fill: white;
+}
+
+/* Kalender Toolbar */
+.calendar-toolbar {
+    -fx-background-color: #f0f0f0;
+    -fx-padding: 10;
+}
+
+.calendar-nav-button {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="ch.medisys.controller.InvoiceManagementController"
+            prefWidth="1000" prefHeight="600">
+    
+    <top>
+        <VBox spacing="10">
+            <ToolBar>
+                <Label text="Rechnungsverwaltung" styleClass="module-title">
+                    <font>
+                        <Font size="18.0" name="System Bold"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Neue Rechnung" onAction="#handleNewInvoice" styleClass="primary-button"/>
+                <Button text="Rechnung drucken" fx:id="printButton" onAction="#handlePrintInvoice" disable="true"/>
+                <Button text="Als bezahlt markieren" fx:id="paidButton" onAction="#handleMarkAsPaid" disable="true"/>
+                <Separator orientation="VERTICAL"/>
+                <Button text="Mahnungen" onAction="#handleReminders"/>
+            </ToolBar>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets left="10" right="10" top="5" bottom="5"/>
+                </padding>
+                <Label text="Status:"/>
+                <ComboBox fx:id="statusFilter" prefWidth="150"/>
+                <Label text="Patient:"/>
+                <TextField fx:id="patientSearchField" prefWidth="200" promptText="Patientenname..."/>
+                <Button text="Filtern" onAction="#handleFilter"/>
+                <Button text="Zurücksetzen" onAction="#handleResetFilter"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <TableView fx:id="invoiceTable">
+            <columns>
+                <TableColumn fx:id="rechnungIdColumn" text="Rechnungs-Nr" prefWidth="100"/>
+                <TableColumn fx:id="datumColumn" text="Datum" prefWidth="100"/>
+                <TableColumn fx:id="patientColumn" text="Patient" prefWidth="250"/>
+                <TableColumn fx:id="betragColumn" text="Betrag" prefWidth="100"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="fristColumn" text="Zahlungsfrist" prefWidth="100"/>
+                <TableColumn fx:id="ueberfaelligColumn" text="Überfällig" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="status-bar">
+            <padding>
+                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Bereit"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="summaryLabel" text="0 Rechnungen"/>
+            <Label fx:id="totalAmountLabel" text="Gesamt: CHF 0.00"/>
+            <Label fx:id="openAmountLabel" text="Offen: CHF 0.00"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
